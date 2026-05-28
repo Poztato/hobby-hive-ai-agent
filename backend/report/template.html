@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ hobby | title }} Starter Kit — Hobby Hive</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafaf9;
+            color: #1c1917;
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 2px solid #0d9488;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2rem;
+            color: #0d9488;
+            margin-bottom: 0.5rem;
+        }
+        .header .subtitle {
+            color: #78716c;
+            font-size: 0.95rem;
+        }
+
+        .budget-bar {
+            background: #e7e5e4;
+            border-radius: 999px;
+            height: 1.5rem;
+            overflow: hidden;
+            margin: 1rem 0;
+            position: relative;
+        }
+        .budget-bar .fill {
+            background: linear-gradient(90deg, #0d9488, #14b8a6);
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+        .budget-bar .label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1c1917;
+        }
+
+        .budget-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .budget-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .budget-card .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .budget-card .label { color: #78716c; font-size: 0.85rem; }
+        .budget-card.total .amount { color: #0d9488; }
+        .budget-card.remaining .amount { color: #16a34a; }
+        .budget-card.budget .amount { color: #78716c; }
+
+        h2 {
+            font-size: 1.3rem;
+            color: #1c1917;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e7e5e4;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .badge-essential { background: #fef2f2; color: #dc2626; }
+        .badge-recommended { background: #fffbeb; color: #d97706; }
+        .badge-nice_to_have { background: #f0fdf4; color: #16a34a; }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product-info { flex: 1; }
+        .product-name {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        .product-source { color: #78716c; font-size: 0.85rem; }
+        .product-notes { color: #78716c; font-size: 0.85rem; margin-top: 0.25rem; }
+        .product-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0d9488;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+        .product-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: #0d9488;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .product-link:hover { text-decoration: underline; }
+
+        .places-list {
+            list-style: none;
+        }
+        .places-list li {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .places-list .place-name { font-weight: 600; }
+        .places-list .place-type {
+            color: #78716c;
+            font-size: 0.85rem;
+            text-transform: capitalize;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+        .tips-list li {
+            padding: 0.5rem 0 0.5rem 1.5rem;
+            position: relative;
+        }
+        .tips-list li::before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            color: #a8a29e;
+            font-size: 0.8rem;
+            border-top: 1px solid #e7e5e4;
+            margin-top: 2rem;
+        }
+
+        @media print {
+            body { padding: 1rem; }
+            .product-card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Your {{ hobby | title }} Starter Kit</h1>
+        <p class="subtitle">Curated by Hobby Hive &middot; Generated {{ generated_at }}</p>
+    </div>
+
+    <!-- Budget Overview -->
+    <div class="budget-summary">
+        <div class="budget-card total">
+            <div class="amount">RM {{ "%.2f" | format(total_cost) }}</div>
+            <div class="label">Total Cost</div>
+        </div>
+        <div class="budget-card budget">
+            <div class="amount">RM {{ "%.2f" | format(budget) }}</div>
+            <div class="label">Your Budget</div>
+        </div>
+        <div class="budget-card remaining">
+            <div class="amount">RM {{ "%.2f" | format(remaining) }}</div>
+            <div class="label">Remaining</div>
+        </div>
+    </div>
+
+    {% set pct = ((total_cost / budget) * 100) | int if budget > 0 else 0 %}
+    <div class="budget-bar">
+        <div class="fill" style="width: {{ pct }}%"></div>
+        <span class="label">{{ pct }}% of budget used</span>
+    </div>
+
+    <!-- Products by Category -->
+    {% set categories = [("essential", "Must-Have Essentials"), ("recommended", "Recommended"), ("nice_to_have", "Nice to Have")] %}
+    {% for cat_key, cat_label in categories %}
+        {% set cat_products = products | selectattr("category", "equalto", cat_key) | list %}
+        {% if cat_products %}
+        <h2>
+            <span class="category-badge badge-{{ cat_key }}">{{ cat_key | replace("_", " ") }}</span>
+            {{ cat_label }}
+        </h2>
+        {% for p in cat_products %}
+        <div class="product-card">
+            <div class="product-info">
+                <div class="product-name">{{ p.name }}</div>
+                {% if p.source %}
+                <div class="product-source">{{ p.source }}</div>
+                {% endif %}
+                {% if p.notes %}
+                <div class="product-notes">{{ p.notes }}</div>
+                {% endif %}
+                {% if p.url %}
+                <a href="{{ p.url }}" target="_blank" class="product-link">View &amp; Buy &rarr;</a>
+                {% endif %}
+            </div>
+            <div class="product-price">RM {{ "%.2f" | format(p.price_myr) if p.price_myr else "N/A" }}</div>
+        </div>
+        {% endfor %}
+        {% endif %}
+    {% endfor %}
+
+    <!-- Places of Interest -->
+    {% if places %}
+    <h2>Places Near You</h2>
+    <ul class="places-list">
+        {% for place in places %}
+        <li>
+            <span class="place-name">{{ place.name }}</span>
+            <span class="place-type"> &middot; {{ place.type }}</span>
+            {% if place.relevance %}
+            <div class="product-notes">{{ place.relevance }}</div>
+            {% endif %}
+            {% if place.url %}
+            <a href="{{ place.url }}" target="_blank" class="product-link">Visit &rarr;</a>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <!-- Beginner Tips -->
+    {% if tips %}
+    <h2>Beginner Tips</h2>
+    <ul class="tips-list">
+        {% for tip in tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="footer">
+        <p>Generated by <strong>Hobby Hive</strong> — Your AI Hobby Starter Kit Builder</p>
+        <p>Prices and availability are subject to change. Always verify before purchasing.</p>
+    </div>
+</body>
+</html>

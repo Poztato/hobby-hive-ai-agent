@@ -1,0 +1,72 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #0d9488;
+  --color-secondary: #f59e0b;
+  --color-background: #fafaf9;
+  --color-surface: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+}
+
+.hobby-pattern {
+  position: relative;
+  isolation: isolate;
+}
+
+.hobby-pattern::before {
+  content: "🎨  🎵  🎹  ✍️  🃏  🎮  🖌️  📷  🌱  🧶";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  color: #57534e;
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  line-height: 1.9;
+  letter-spacing: 1.25rem;
+  opacity: 0.055;
+  transform: rotate(-12deg) scale(1.18);
+  transform-origin: center;
+  word-spacing: 1.5rem;
+  pointer-events: none;
+}
+
+.hobby-pattern::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(13, 148, 136, 0.08), transparent 28%),
+    radial-gradient(circle at 78% 18%, rgba(245, 158, 11, 0.08), transparent 26%),
+    linear-gradient(180deg, rgba(250, 250, 249, 0.88), rgba(250, 250, 249, 0.96));
+  pointer-events: none;
+}
+
+/* Leaflet map fix — hides default attribution branding overlap */
+.leaflet-container {
+  border-radius: 12px;
+  z-index: 0;
+}
+
+/* Monospace prices stand out */
+.price {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Smooth card hover */
+.card-hover {
+  @apply transition-all duration-150 ease-out hover:shadow-md hover:-translate-y-0.5;
+}
